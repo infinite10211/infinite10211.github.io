@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>颐年心守护 - 首页</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f0f2f5; display: flex; flex-direction: column; min-height: 100vh; }
+        .header { text-align: center; padding: 30px 20px; }
+        .header h1 { font-size: 36px; color: #222; margin-bottom: 10px; }
+        .header p { font-size: 24px; color: #666; }
+        .container { flex: 1; padding: 0 20px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto; }
+        .card { background-color: #e6f2ff; border-radius: 12px; padding: 30px 20px; text-align: center; cursor: pointer; transition: all 0.2s ease; }
+        .card:hover { background-color: #cce5ff; transform: scale(1.02); }
+        .card .icon { font-size: 48px; margin-bottom: 15px; color: #0078d4; }
+        .card .title { font-size: 28px; color: #222; }
+        .navbar { display: flex; background-color: #fff; border-top: 1px solid #e0e0e0; }
+        .nav-item { flex: 1; text-align: center; padding: 12px 0; cursor: pointer; }
+        .nav-item .icon { font-size: 32px; display: block; margin-bottom: 5px; }
+        .nav-item .label { font-size: 22px; color: #666; }
+        .nav-item.active .label { color: #0078d4; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>颐年心守护</h1>
+        <p>心理关爱陪伴平台</p>
+    </div>
+
+    <div class="container">
+        <!-- 关键修改：直接跳转到互动页面 -->
+        <div class="card" onclick="window.location.href = 'interact.html'">
+            <div class="icon">💬</div>
+            <div class="title">AI陪伴</div>
+        </div>
+        <div class="card" onclick="alert('进入情绪测评功能')">
+            <div class="icon">📊</div>
+            <div class="title">情绪测评</div>
+        </div>
+        <div class="card" onclick="alert('进入心理咨询师功能')">
+            <div class="icon">👨‍⚕️</div>
+            <div class="title">心理咨询师</div>
+        </div>
+        <div class="card" onclick="alert('进入每日心情功能')">
+            <div class="icon">📖</div>
+            <div class="title">每日心情</div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-item active">
+            <span class="icon">🏠</span>
+            <span class="label">首页</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href = 'interact.html'">
+            <span class="icon">💬</span>
+            <span class="label">互动</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href = 'mall.html'">
+            <span class="icon">🛒</span>
+            <span class="label">商城</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href = 'profile.html'">
+            <span class="icon">👤</span>
+            <span class="label">我的</span>
+        </div>
+    </div>
+</body>
+</html>

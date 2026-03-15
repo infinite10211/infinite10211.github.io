@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>颐年心守护 - 互动</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f0f2f5; display: flex; flex-direction: column; height: 100vh; }
+        .header { background: #0078d4; color: white; padding: 25px 20px; text-align: center; }
+        .header h1 { font-size: 32px; font-weight: normal; }
+        .chat-container { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .chat-bubble { max-width: 80%; padding: 20px; border-radius: 18px; font-size: 26px; line-height: 1.5; }
+        .ai-bubble { background: #e6f2ff; color: #333; align-self: flex-start; border-bottom-left-radius: 5px; }
+        .user-bubble { background: #dcf8c6; color: #333; align-self: flex-end; border-bottom-right-radius: 5px; }
+        .input-area { display: flex; padding: 20px; background: #fff; border-top: 1px solid #ddd; }
+        #msg-input { flex: 1; padding: 20px; border: 2px solid #ddd; border-radius: 35px; font-size: 26px; margin-right: 15px; }
+        #send-btn { padding: 20px 40px; background: #0078d4; color: white; border: none; border-radius: 35px; font-size: 26px; cursor: pointer; }
+        .navbar { display: flex; background: #fff; border-top: 1px solid #e0e0e0; }
+        .nav-item { flex: 1; text-align: center; padding: 12px 0; cursor: pointer; }
+        .nav-item .icon { font-size: 32px; display: block; margin-bottom: 5px; }
+        .nav-item .label { font-size: 22px; color: #666; }
+        .nav-item.active .label { color: #0078d4; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>互动</h1>
+    </div>
+
+    <div class="chat-container" id="chat-container">
+        <div class="chat-bubble ai-bubble">爷爷/奶奶好呀，我是您的AI陪伴助手，今天心情怎么样？</div>
+        <div class="chat-bubble ai-bubble">我可以给您读新闻、讲故事，还能陪您下棋呢！</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="msg-input" placeholder="请输入消息...">
+        <button id="send-btn">发送</button>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-item" onclick="window.location.href = 'index.html'">
+            <span class="icon">🏠</span>
+            <span class="label">首页</span>
+        </div>
+        <div class="nav-item active">
+            <span class="icon">💬</span>
+            <span class="label">互动</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href = 'mall.html'">
+            <span class="icon">🛒</span>
+            <span class="label">商城</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href = 'profile.html'">
+            <span class="icon">👤</span>
+            <span class="label">我的</span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('send-btn').addEventListener('click', function() {
+            const text = document.getElementById('msg-input').value.trim();
+            if(text) {
+                const container = document.getElementById('chat-container');
+                container.innerHTML += `<div class="chat-bubble user-bubble">${text}</div>`;
+                document.getElementById('msg-input').value = '';
+                container.scrollTop = container.scrollHeight;
+                setTimeout(() => {
+                    container.innerHTML += `<div class="chat-bubble ai-bubble">收到啦，我正在努力理解您呢！</div>`;
+                    container.scrollTop = container.scrollHeight;
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>颐年心守护 - 商城</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #f0f2f5; display: flex; flex-direction: column; height: 100vh; }
+        .header { background: #0078d4; color: white; padding: 25px 20px; text-align: center; }
+        .header h1 { font-size: 32px; font-weight: normal; }
+        /* 商品列表 */
+        .goods-container { flex: 1; padding: 20px; overflow-y: auto; }
+        .goods-card { background: #fff; border-radius: 15px; margin-bottom: 20px; padding: 20px; display: flex; align-items: center; }
+        .goods-img { width: 120px; height: 120px; border-radius: 10px; background: #e0e0e0; margin-right: 20px; display: flex; align-items: center; justify-content: center; font-size: 50px; color: #888; }
+        .goods-info { flex: 1; }
+        .goods-title { font-size: 28px; color: #222; margin-bottom: 10px; font-weight: bold; }
+        .goods-desc { font-size: 22px; color: #666; margin-bottom: 15px; line-height: 1.4; }
+        .goods-price { font-size: 26px; color: #e53935; font-weight: bold; }
+        /* 底部导航 */
+        .navbar { display: flex; background: #fff; border-top: 1px solid #e0e0e0; }
+        .nav-item { flex: 1; text-align: center; padding: 12px 0; cursor: pointer; }
+        .nav-item .icon { font-size: 32px; display: block; margin-bottom: 5px; }
+        .nav-item .label { font-size: 22px; color: #666; }
+        .nav-item.active .label { color: #0078d4; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>商城</h1>
+    </div>
+
+    <div class="goods-container">
+        <!-- 心理陪伴咨询 -->
+        <div class="goods-card">
+            <div class="goods-img">💬</div>
+            <div class="goods-info">
+                <div class="goods-title">心理陪伴咨询</div>
+                <div class="goods-desc">专业心理咨询师一对一陪伴疏导，45分钟专属沟通时间</div>
+                <div class="goods-price">¥99.00 / 次</div>
+            </div>
+        </div>
+        <!-- 银龄情绪日记 -->
+        <div class="goods-card">
+            <div class="goods-img">📓</div>
+            <div class="goods-info">
+                <div class="goods-title">银龄情绪日记</div>
+                <div class="goods-desc">手写版：记录每日心情；语音版：支持语音录入与AI陪伴</div>
+                <div class="goods-price">手写版：¥59.00 / 本 | 语音版：¥199.00 / 本</div>
+            </div>
+        </div>
+        <!-- 银龄手工材料包（已删除“含语音教程”） -->
+        <div class="goods-card">
+            <div class="goods-img">🧵</div>
+            <div class="goods-info">
+                <div class="goods-title">银龄手工材料包</div>
+                <div class="goods-desc">入门级：简单串珠/贴纸画；进阶级：轻粘土/布艺手工</div>
+                <div class="goods-price">入门级：¥49.00 / 套 | 进阶级：¥89.00 / 套</div>
+            </div>
+        </div>
+        <!-- 心理健康科普绘本 -->
+        <div class="goods-card">
+            <div class="goods-img">📖</div>
+            <div class="goods-info">
+                <div class="goods-title">心理健康科普绘本</div>
+                <div class="goods-desc">图文并茂，通俗易懂，帮助老年人了解情绪与心理知识</div>
+                <div class="goods-price">¥29.00 / 册</div>
+            </div>
+        </div>
+        <!-- 五感调节小套装 -->
+        <div class="goods-card">
+            <div class="goods-img">🌿</div>
+            <div class="goods-info">
+                <div class="goods-title">五感调节小套装</div>
+                <div class="goods-desc">视觉卡片+触觉球+香包，多感官舒缓情绪、缓解焦虑</div>
+                <div class="goods-price">¥89.00 / 套</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-item" onclick="location.href='index.html'">
+            <span class="icon">🏠</span>
+            <span class="label">首页</span>
+        </div>
+        <div class="nav-item" onclick="location.href='interact.html'">
+            <span class="icon">💬</span>
+            <span class="label">互动</span>
+        </div>
+        <div class="nav-item active">
+            <span class="icon">🛒</span>
+            <span class="label">商城</span>
+        </div>
+        <div class="nav-item" onclick="location.href='profile.html'">
+            <span class="icon">👤</span>
+            <span class="label">我的</span>
+        </div>
+    </div>
+</body>
+</html>
